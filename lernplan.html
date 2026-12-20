@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernplan Basisprüfung</title>
+<meta name="claude:search" content="Ein Lernplan für die Prüfungssession mit vier Fächern: Mechanik I, Analysis I, Informatik I und Chemie. Jeder Halbtag bis zur letzten Prüfung hat eine konkrete Aufgabe, zuerst die Übungsserien und Bonusaufgaben, dann die Altprüfungen. Man hakt erledigte Halbtage ab und filtert nach Fach. Ähnlich einem Semester- oder Prüfungsplaner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eef0f2);--mut:light-dark(#5d636b,#a3a9b1);--line:light-dark(#e3e6ea,#2a2e34);--card:light-dark(#f6f7f9,#1a1d21);
+--mech:#1f8a83;--ana:#c8346e;--inf:#6b8a1f;--chem:#c98a12;--buf:#8a9099}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:68ch;margin:10px 0 0}
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:24px}
+.ex{border-radius:10px;padding:14px 16px;color:#fff}
+.ex b{display:block;font:800 22px/1.1 "Red Hat Display",sans-serif}
+.ex span{font-size:14px;opacity:.92}
+.ex .bar{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:10px}
+.ex .bar i{display:block;height:100%;background:#fff;border-radius:3px}
+.strip{display:grid;grid-template-columns:repeat(52,minmax(0,1fr));gap:2px;margin-top:26px}
+.strip div{display:grid;grid-template-rows:1fr 1fr;gap:2px;height:46px}
+.strip i{border-radius:2px;background:var(--line)}
+.strip .t{outline:2px solid var(--ink);outline-offset:1px;border-radius:3px}
+.strip-l{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-top:6px}
+.c-mech{background:var(--mech)!important}.c-ana{background:var(--ana)!important}.c-inf{background:var(--inf)!important}.c-chem{background:var(--chem)!important}.c-buf{background:var(--buf)!important}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{font:600 15px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ana);outline-offset:2px}
+.wk{margin-top:26px}
+.wk h3{font-size:19px;color:var(--mut);margin-bottom:8px}
+.day{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.day.today{background:linear-gradient(90deg,light-dark(#fff3f7,#2a1820),transparent);}
+.d{font:700 15px/1.2 "Red Hat Display",sans-serif}
+.d small{display:block;font:500 13px "Red Hat Text",sans-serif;color:var(--mut)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.s{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 12px;border-radius:8px;background:var(--card);border-left:5px solid var(--buf)}
+.s.mech{border-color:var(--mech)}.s.ana{border-color:var(--ana)}.s.inf{border-color:var(--inf)}.s.chem{border-color:var(--chem)}
+.s.exam{background:var(--ink);color:var(--bg)}
+.s.done{opacity:.5}.s.done .tk{text-decoration:line-through}
+.s input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink);cursor:pointer}
+.s .h{font-size:13px;color:var(--mut);font-weight:600}
+.s.exam .h{color:inherit;opacity:.8}
+.tk{font-weight:600}
+.s ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.s.blk{background:repeating-linear-gradient(45deg,var(--card) 0 8px,transparent 8px 16px);color:var(--mut)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.notes div{border-top:4px solid var(--buf);padding-top:10px}
+.notes p,.notes ul{margin:6px 0 0;font-size:15px}
+.notes ul{padding-left:18px}
+.rule{background:var(--card)}
+@media(max-width:600px){.day{grid-template-columns:1fr;gap:6px}.strip div{height:34px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Lernplan bis zur letzten Prüfung</h1>
+  <p class="lead">88 Halbtage vom 19. Dezember bis 8. Februar, nach deinem Polyplanner. Pro Fach kommen zuerst alle Übungen und Bonusaufgaben aus Moodle, dann die Altprüfungen, die letzten beiden unter echten Prüfungsbedingungen.</p>
+  <div class="exams" id="exams"></div>
+  <div class="strip" id="strip" aria-label="Übersicht aller Halbtage, oben Vormittag, unten Nachmittag"></div>
+  <div class="strip-l"><span>19. Dez.</span><span>oben Vormittag · unten Nachmittag</span><span>8. Feb.</span></div>
+</div></header>
+
+<main class="band rule"><div class="wrap">
+  <h2>Was wann dran ist</h2>
+  <div class="tabs" id="tabs">
+    <button data-f="all" aria-pressed="true">Alle Fächer</button>
+    <button data-f="mech" aria-pressed="false">Mechanik I</button>
+    <button data-f="ana" aria-pressed="false">Analysis I</button>
+    <button data-f="inf" aria-pressed="false">Informatik I</button>
+    <button data-f="chem" aria-pressed="false">Chemie</button>
+    <button data-f="open" aria-pressed="false">Nur offene</button>
+  </div>
+  <div id="list"></div>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <h2>So arbeitest du die Blöcke ab</h2>
+  <div class="notes">
+    <div style="border-color:var(--mech)"><h3>Mechanik I</h3>
+      <p>Pro Übungsblock: Kolloquium → Schnellübung → Hausübung, jeweils erst selbst lösen, dann die Lösung. Formelsammlung immer daneben.</p>
+      <ul><li>Altprüfungen ab Sommer 2020 entsprechen dem aktuellen Format: das sind die 13 im Plan.</li><li>Basisprüfungen 2014–2019 und Zwischenprüfungen 2018/2019/2022/2023 sind Reserve für die Puffer.</li></ul></div>
+    <div style="border-color:var(--ana)"><h3>Analysis I</h3>
+      <p>Pro Woche: Moodle-Quiz, Serie (❤️-Aufgaben zuerst) und Bonusaufgabe. Bonusaufgaben darfst du mehrmals versuchen.</p>
+      <ul><li>Prüfung: 120 Minuten, schriftlich.</li><li>Altprüfungen im Kurs „Alte Mathematik-Prüfungen“, Abschnitt Analysis I. Die neueren sind Moodle-Tests, die älteren PDFs im Ordner.</li></ul></div>
+    <div style="border-color:var(--inf)"><h3>Informatik I</h3>
+      <p>Die 14 Exercises liegen auf Code Expert (Kurs AS26, MAVT). Pro Block zuerst ohne Vorlage neu lösen, dann mit der Musterlösung vergleichen. Aufgaben mit [Exam …] im Namen stammen aus alten Prüfungen und kommen zuerst dran.</p>
+      <ul><li>Altprüfungen: Kurs „Altklausuren Informatik (Servicelehre)“, nur die MAVT-Prüfungen 252-0832. Das Passwort steht oben im Kurs.</li><li>Bei jedem Fortschritt auf Submit drücken, ein neuer Versuch setzt die Code-Expert-Projekte zurück.</li></ul></div>
+    <div style="border-color:var(--chem)"><h3>Chemie</h3>
+      <p>Pro Block: Vorlesungsfolien überfliegen, Problem Set lösen, dann die Lösung. Die Videos zur Exercise helfen bei schwierigen Aufgaben.</p>
+      <ul><li>Altprüfungen: deine 7 Prüfungen FS 2022 bis HS 2025 aus dem Polyplanner. Die 7 Practice Exams im Moodle-Abschnitt Exam sind Reserve.</li><li>Spick früh anfangen: Beispielspicks und Useful Information Sheets liegen im selben Abschnitt. Erlaubte Taschenrechner prüfen.</li></ul></div>
+  </div>
+</div></section>
+
+<script>
+{
+const N={mech:'Mechanik I',ana:'Analysis I',inf:'Informatik I',chem:'Chemie',buf:'Buffer',blk:'Blockiert'};
+const EX={mech:['2027-01-26','08:30'],ana:['2027-01-28','09:30'],inf:['2027-02-01','09:30'],chem:['2027-02-08','13:00']};
+// Halbtage aus dem Polyplanner: [Datum, am/pm, Fach]
+const AM={},PM={};
+const wk=[
+ ['2026-12-19',['ana','mech'],['inf','buf']],
+ ['2026-12-21',['mech','mech','blk','mech','inf','ana','ana'],['ana','inf','blk','blk','ana','mech','inf']],
+ ['2026-12-28',['mech','mech','mech','ana','ana','mech','buf'],['mech','ana','inf','mech','ana','inf','blk']],
+ ['2027-01-04',['ana','mech','ana','inf','ana','mech','inf'],['inf','mech','ana','mech','inf','ana','ana']],
+ ['2027-01-11',['mech','ana','mech','inf','ana','mech','ana'],['ana','ana','mech','ana','ana','blk','ana']],
+ ['2027-01-18',['mech','inf','mech','chem','inf','blk','mech'],['chem','ana','ana','ana','mech','blk','blk']],
+ ['2027-01-25',['mech','x:mech','ana','x:ana','inf','inf','inf'],['mech','ana','ana','chem','chem','blk','inf']],
+ ['2027-02-01',['x:inf','chem','chem','chem','chem','chem','blk'],['chem','chem','chem','chem','chem','chem','chem']],
+ ['2027-02-08',['chem'],['x:chem']]
+];
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const days=[];
+for(const[start,am,pm]of wk){const d0=pd(start);am.forEach((s,i)=>{const d=new Date(d0);d.setDate(d0.getDate()+i);const k=fmt(d);AM[k]=s;PM[k]=pm[i];days.push(k)})}
+
+// Inhalte pro Fach, in der Reihenfolge der Halbtage
+const T={
+mech:[
+ ['Woche 1–2: Bewegung materieller Punkt, Geschwindigkeit',['Kolloquium 1–2, Schnellübung 1–2','Hausübung 1 (Ortsvektor), Hausübung 2 (Geschwindigkeit)']],
+ ['Woche 3: Starrer Körper, reine Rotation',['Kolloquium 3, Schnellübung 3','Hausübung 3','Recap Rotation/Kreisbewegung (Woche 3)']],
+ ['Woche 4–5: Starrer Körper allgemein, Kraft',['Kolloquium 4–5, Schnellübung 4–5','Hausübung 4 und 5','Zusatzfolien Woche 4 und 5']],
+ ['Woche 6: Ebene Bewegung, Leistung',['Kolloquium 6, Schnellübung 6, Hausübung 6','Test: Zwischenprüfung 1 2025 (MC, Kinematik)']],
+ ['Woche 7: Leistung, Äquivalenz, Statik',['Kolloquium 7, Schnellübung 7, Hausübung 7']],
+ ['Woche 8: Analytische Statik, Reduktion',['Kolloquium 8, Schnellübung 8, Hausübung 8']],
+ ['Woche 9: Bindungen, Schwerpunkt',['Kolloquium 9, Schnellübung 9, Hausübung 9']],
+ ['Woche 10: Systeme, Zerlegung',['Kolloquium 10, Schnellübung 10, Hausübung 10']],
+ ['Woche 11: Fachwerke, Haft- und Gleitreibung',['Kolloquium 11, Schnellübung 11, Hausübung 11','Zusatzfolien Woche 11']],
+ ['Woche 12–13: Beanspruchung',['Kolloquium 12–13, Schnellübung 12–13','Hausübung 12 und 13']],
+ ['Zwischenprüfungen als Test',['ZP1 2024, ZP2 2024, ZP2 2025 (MC-Format)','Fehlerliste anlegen, Lücken im Übungsheft nacharbeiten']],
+ ['Altprüfung: Basisprüfung Sommer 2020',['Erste Prüfung im aktuellen Format, mit Formelsammlung, ohne Zeitdruck']],
+ ['Altprüfung: Basisprüfung Winter 2021',['Korrigieren, Fehler in die Fehlerliste']],
+ ['Altprüfung: Basisprüfung Sommer 2021',[]],
+ ['Altprüfung: Basisprüfung Winter 2022',[]],
+ ['Altprüfung: Basisprüfung Sommer 2022',['Ab jetzt mit Zeitlimit']],
+ ['Altprüfung: Basisprüfung Winter 2023',[]],
+ ['Altprüfung: Basisprüfung Sommer 2023 (aktualisiert)',[]],
+ ['Altprüfung: Basisprüfung Winter 2024',[]],
+ ['Altprüfung: Basisprüfung Sommer 2024',[]],
+ ['Altprüfung: Basisprüfung Winter 2025',[]],
+ ['Altprüfung: Basisprüfung Sommer 2025',['Danach die Fehlerliste durchgehen']],
+ ['Altprüfung: Basisprüfung Winter 2026',['Unter Prüfungsbedingungen: volle Zeit, nur erlaubte Hilfsmittel']],
+ ['Altprüfung: Basisprüfung Sommer 2026',['Unter Prüfungsbedingungen']],
+ ['Letzter Durchgang',['Fehlerliste, Formelsammlung, ZP 2022/2023 als kurze MC-Drills','Früh schlafen']]
+],
+ana:[
+ ['Woche 1: Folgen, Grenzwerte (I.1)',['Moodle Quiz 1, Serie 1','STACK Syntax-Quiz']],
+ ['Woche 2: Funktionen, Grenzwerte, Stetigkeit (I.2–3)',['Moodle Quiz 2, Serie 2','Bonusaufgabe 02: Grenzwerte von Funktionen']],
+ ['Woche 3: Zwischenwertsatz, Umkehrfunktionen, Asymptoten (I.4–7)',['Moodle Quiz 3, Serie 3','Bonusaufgabe 03: Injektive Funktionen','Schnellübung 0 und 1']],
+ ['Woche 4: Ableitung, Kettenregel, lineare Ersatzfunktion (II.1–2)',['Moodle Quiz 4, Serie 4','Bonusaufgabe 04: Lineare Ersatzfunktionen']],
+ ['Woche 5: Fehlerrechnung, Extremalstellen, Mittelwertsatz (II.2–4)',['Moodle Quiz 5, Serie 5','Bonusaufgabe 05: Bernoulli-Hôpital']],
+ ['Woche 6: Komplexe Zahlen, Polarform, Wurzeln (A)',['Flipped-Classroom-Aufgaben I–III','Moodle Quiz 6, Serie 6, Schnellübung 2','Bonusaufgabe 06: Komplexe Zahlen']],
+ ['Woche 7: Polynome, exp, log, hyperbolische Funktionen (A, II.5–6)',['Aufgaben zur Veranstaltung IV','Moodle Quiz 7, Serie 7','Bonusaufgabe 07: Nullstellen reeller Polynome']],
+ ['Woche 8: Höhere Ableitungen, Konvexität, ebene Kurven (II.7–8)',['Moodle Quiz 8, Serie 8, Schnellübung 3','Bonusaufgabe 08: Klassifizierung einer Extremalstelle']],
+ ['Woche 9: Krümmung, bestimmtes Integral, Hauptsatz (II.8, III.1–2)',['Moodle Quiz 9, Serie 9','Bonusaufgabe 09: Krümmung und Krümmungskreis']],
+ ['Woche 10: Integrationstechniken (III.3–6)',['Moodle Quiz 10, Serie 10, Schnellübung 4','Bonusaufgabe 10: Substitution','Integral-Trainer']],
+ ['Woche 11: Bogenlänge, Reihen, Potenzreihen (III.6–8, VIII.1–2)',['Moodle Quiz 11, Serie 11','Bonusaufgabe 11: Bogenlänge']],
+ ['Woche 12: Taylorpolynom und Taylorreihe (VIII.3–5)',['Moodle Quiz 12, Serie 12, Schnellübung 5','Bonusaufgabe 12: Potenzreihe']],
+ ['Woche 13: Volumen, Rotationskörper, Schwerpunkt (III.8–12)',['Moodle Quiz 13, Serie 13','Bonusaufgabe 13: Zweischaliges Hyperboloid']],
+ ['Woche 14: Uneigentliche Integrale (III.12–13)',['Moodle Quiz 14, Serie 14, Schnellübung 6','Zusammenfassungen Kapitel I, II, A, III, VIII lesen']],
+ ['Integral-Trainer und schwache Themen',['❤️-Aufgaben der Serien, bei denen du unsicher warst']],
+ ['Altprüfung: Basisprüfung Analysis I, Winter 2023',['PDF im Ordner „Basisprüfungen Winter 2023 – Sommer 2024“']],
+ ['Altprüfung: Basisprüfung Analysis I, Sommer 2023',[]],
+ ['Fehleranalyse',['Fehlerliste nach Kapitel sortieren, passende Serienaufgaben wiederholen']],
+ ['Altprüfung: Basisprüfung Analysis I, Winter 2024',[]],
+ ['Altprüfung: Basisprüfung Analysis I, Sommer 2024',[]],
+ ['Altprüfung: Probeprüfung Dezember 2024',['Moodle-Test']],
+ ['Altprüfung: Basisprüfung Analysis I, Winter 2025',['Moodle-Test, ab jetzt 120 Minuten']],
+ ['Lücken schliessen',['Themen aus der Fehlerliste, Integral-Trainer']],
+ ['Altprüfung: Basisprüfung Analysis I, Sommer 2025',['Moodle-Test, 120 Minuten']],
+ ['Selbsteinschätzungstests 2020 und 2022',['Kurze Tests aus dem Ordner „Zwischenprüfungen 2017–2022“']],
+ ['Altprüfung: Basisprüfung Analysis I, Winter 2026',['Unter Prüfungsbedingungen, 120 Minuten']],
+ ['Leichter Halbtag nach der Mechanik-Prüfung',['Fehlerliste und Formeln durchlesen']],
+ ['Altprüfung: Basisprüfung Analysis I, Sommer 2026',['Unter Prüfungsbedingungen, 120 Minuten']],
+ ['Letzter Durchgang',['Prüfung nachbesprechen, Zusammenfassungen, früh schlafen']]
+],
+inf:[
+ ['Exercise 1–2: Erstes C++-Programm, Ausdrücke, fundamentale Typen',['Hello World, Multiply with 29','Expressions, Expression Evaluation, Equivalent Resistance']],
+ ['Exercise 3–4: Kontrollfluss, Funktionen I',['Natural Language to C++, Fibonacci primes und overflow check, Approximation of Pi (Sum 1, 2)','Loop mix-up (Snippet 1, 2), Loop Analysis']],
+ ['Exercise 5–6: Funktionen II, Referenzen, Vektoren',['Perpetual calendar, Pre- and post-conditions, Fixing Functions, Run-length encoding','Const and reference types, Number of Occurrences, Sorting by Swapping, Vector and matrix operations']],
+ ['Exercise 7–8: Strings, Rekursion I, Zahldarstellung',['Recursive function analysis, Bitstrings up to n, Trapezoid printing, Pascal’s Triangle, Palindrome','Representation of Integers, Decimal to arbitrary base, Floating-Point, Rounding, Binary Expansion, Reverse Digits','Exercise 8 hat erst 250 von 750 XP: zuerst diese offenen Aufgaben']],
+ ['Exercise 9–10: Rekursion II, eigene Datentypen, Klassen',['Set Product, All permutations, Dual Numbers, Dungeon','Complex Numbers, Understanding struct & classes, Averager, Number Pairs with Sum','Offen: Exercise 9 (600 von 900 XP), Exercise 10 (600 von 800 XP)']],
+ ['Exercise 11–12: Zeiger, dynamische Datenstrukturen, Speicherverwaltung',['Understanding Pointers (Lookup, Add), max difference, Dynamic Queue, Binary Tree Depth','Circular Linked List, Smart Pointers, Sorted List','Exercise 11 hat erst 350 von 750 XP']],
+ ['Exercise 13–14: Dynamische Datenstrukturen II, Rule of Three, Templates',['Operator delete, Understanding Pointers (Num_Elements, First_Char), Array-based Vector','Exercise 14: Templates']],
+ ['Altprüfung: 2021-02-05 MAVT Informatik I',['Moodle „Altklausuren Informatik“, Jahr 2021','Lösungen im Code-Expert-Kurs „Moodle Prüfungsarchiv Informatik“']],
+ ['Altprüfung: 2021-08-23 MAVT Informatik',[]],
+ ['Altprüfung: 2022-02-11 MAVT Informatik I',[]],
+ ['Altprüfung: 2022-08-19 MAVT Informatik',[]],
+ ['Altprüfung: 2023-01-27 MAVT Informatik I',[]],
+ ['Altprüfung: 2023-08-22 Informatik I',['Ab jetzt mit Zeitlimit']],
+ ['Altprüfung: 2024-02-02 und 2024-08-19',['Zwei Prüfungen, dazwischen Pause']],
+ ['Altprüfung: 2025-02-05 und 2025-08',['Den Mock Exam 2025-08 als Reserve']],
+ ['Altprüfung: 2026-08-10 Informatik I',['Unter Prüfungsbedingungen']],
+ ['Altprüfung: 2026-01-26 MAVT HS2025',['Unter Prüfungsbedingungen, danach Fehlerliste, früh schlafen']]
+],
+chem:[
+ ['Problem Sets 1–2',['Lecture 1–2 überfliegen','PS 1–2 lösen, dann Lösungen','Exercise 1–2']],
+ ['Problem Sets 3–4',['Lecture 3–4, Exercise 3–4']],
+ ['Problem Set 5 (leichter Halbtag nach Analysis)',['Lecture 5, Exercise 5']],
+ ['Problem Sets 6–7 und Quiz 1',['Lecture 6–7, Exercise 7','Quiz 1 unter Zeitdruck, dann Lösungen']],
+ ['Problem Set 8 (leichter Halbtag nach Informatik)',['Lecture 8, Exercise 8']],
+ ['Problem Sets 9–10',['Lecture 9–10, Exercise 9–10']],
+ ['Problem Sets 11–12 und Quiz 2',['Lecture 11–12, Exercise 11–12','Quiz 2']],
+ ['Problem Sets 13–14',['Lecture 13–14, Exercise 13–14 mit Videos']],
+ ['Spick erstellen',['Beispielspicks und Useful Information Sheets als Vorlage','Erlaubte Taschenrechner prüfen']],
+ ['Altprüfung: Chemie FS 2022',['Danach Lösungen, Spick ergänzen']],
+ ['Altprüfung: Chemie HS 2022',[]],
+ ['Altprüfung: Chemie FS 2023',[]],
+ ['Altprüfung: Chemie HS 2024',['Ab jetzt mit Zeitlimit']],
+ ['Altprüfung: Chemie HS 2023',[]],
+ ['Altprüfung: Chemie FS 2024',[]],
+ ['Altprüfung: Chemie HS 2025',['Unter Prüfungsbedingungen, mit deinem Spick']],
+ ['Spick fertig, Fehlerliste',['Ruhig bleiben, die Prüfung ist um 13:00']]
+]};
+
+const slots=[];const cnt={mech:0,ana:0,inf:0,chem:0};
+for(const k of days)for(const p of['am','pm']){
+  const v=(p==='am'?AM:PM)[k];if(!v)continue;
+  if(v.startsWith('x:')){const f=v.slice(2);slots.push({k,p,f,exam:1,t:'Prüfung '+N[f]+', '+EX[f][1],l:[]});continue}
+  if(v==='buf'){slots.push({k,p,f:'buf',t:'Buffer',l:['Nachholen, was liegen geblieben ist, oder Reserve-Altprüfungen']});continue}
+  if(v==='blk'){slots.push({k,p,f:'blk',t:'Blockiert',l:[]});continue}
+  const[t,l]=T[v][cnt[v]++];slots.push({k,p,f:v,t,l,id:v+cnt[v]});
+}
+
+let done={};try{done=JSON.parse(localStorage.getItem('lernplan-done')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('lernplan-done',JSON.stringify(done))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const today=fmt(new Date());
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'],MO=['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'];
+const dl=k=>{const d=pd(k);return[WD[d.getDay()]+', '+d.getDate()+'. '+MO[d.getMonth()]]};
+
+const total=f=>slots.filter(s=>s.f===f&&!s.exam).length;
+const drawEx=()=>{document.getElementById('exams').innerHTML=['mech','ana','inf','chem'].map(f=>{
+  const n=total(f),d=slots.filter(s=>s.f===f&&s.id&&done[s.id]).length,e=pd(EX[f][0]);
+  return `<div class="ex c-${f}"><b>${N[f]}</b><span>${dl(EX[f][0])}, ${EX[f][1]} · ${d} von ${n} Halbtagen erledigt</span><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div></div>`}).join('')};
+
+const drawStrip=()=>{document.getElementById('strip').innerHTML=days.map(k=>{
+  const c=v=>v?(v.startsWith('x:')?'c-'+v.slice(2):(v==='blk'?'':'c-'+v)):'';
+  return `<div class="${k===today?'t':''}" title="${dl(k)}"><i class="${c(AM[k])}"></i><i class="${c(PM[k])}"></i></div>`}).join('')};
+
+let filt='all';
+const drawList=()=>{
+  const show=s=>filt==='all'?true:filt==='open'?(s.id&&!done[s.id])||s.exam:s.f===filt;
+  let html='',lastW='';
+  for(const k of days){
+    const ss=slots.filter(s=>s.k===k&&show(s));if(!ss.length)continue;
+    const d=pd(k),mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));const w=fmt(mon);
+    if(w!==lastW){html+=(lastW?'</div>':'')+`<div class="wk"><h3>Woche ab ${dl(w<days[0]?days[0]:w)}</h3>`;lastW=w}
+    html+=`<div class="day${k===today?' today':''}"><div class="d">${dl(k)}${k===today?'<small>heute</small>':''}</div><div class="slots">`+ss.map(s=>{
+      const cls=s.exam?'exam '+s.f:s.f==='blk'?'blk':s.f;
+      const box=s.id?`<input type="checkbox" id="cb-${s.id}" data-id="${s.id}" ${done[s.id]?'checked':''} aria-label="${esc(s.t)} erledigt">`:'<span></span>';
+      return `<div class="s ${cls}${s.id&&done[s.id]?' done':''}">${box}<div><div class="h">${s.p==='am'?'Vormittag':'Nachmittag'} · ${N[s.f]}</div><div class="tk">${esc(s.t)}</div>${s.l.length?'<ul>'+s.l.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div></div>`}).join('')+'</div></div>';
+  }
+  document.getElementById('list').innerHTML=html+(lastW?'</div>':'');
+};
+const all=()=>{drawEx();drawStrip();drawList()};
+all();
+
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;
+  for(const x of document.querySelectorAll('#tabs button'))x.setAttribute('aria-pressed',x===b);drawList()});
+document.getElementById('list').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;
+  if(e.target.checked)done[id]=1;else delete done[id];save();drawEx();e.target.closest('.s').classList.toggle('done',e.target.checked)});
+addEventListener('claude:export',e=>e.detail.setRows('#list',slots.map(s=>({Datum:dl(s.k)[0],Halbtag:s.p==='am'?'Vormittag':'Nachmittag',Fach:N[s.f],Aufgabe:s.t,Details:s.l.join('; '),Erledigt:s.id&&done[s.id]?'ja':''}))));
+}
+</script>
+</body>
+</html>
